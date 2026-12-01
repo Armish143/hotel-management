@@ -2,10 +2,13 @@
 
 A full-stack hotel website with online booking and an admin panel, built with the MERN stack.
 
-> **Final Year Project.** Built by a team of 3 students as our university FYP.
+> **Final Year Project** (BS Information Technology, University of the Punjab, Lahore, 2022-2026), built by a team of 3 students.
+> This is a student project. It is **not** the official website of Mughal Mahal, and the hotel's name and branding belong to its owner.
 
-<!-- Add 3-4 screenshots here: home page, room booking, dining menu, admin dashboard -->
-<!-- ![Home page](docs/home.png) -->
+## Team
+Built by a team of 3 final-year students under faculty supervision.
+
+**My part (Armish Noor, team leader):** frontend design and responsive UI, part of the admin dashboard, and email OTP verification. The rest of the project (remaining pages, backend modules and database work) was built by my two teammates.
 
 ## Features
 
@@ -27,17 +30,15 @@ A full-stack hotel website with online booking and an admin panel, built with th
 - Registered users and contact messages
 
 ## Tech stack
-
 | Part | Technology |
-| --- | --- |
+|---|---|
 | Frontend | React 19, Vite, React Router, React Bootstrap, Framer Motion, Axios |
 | Backend | Node.js, Express 5, Mongoose, JWT, bcrypt, Multer, Nodemailer, Helmet |
 | Database | MongoDB |
-| Extra | `WinFormsGoogleMap` - a small C# Windows Forms app that shows the hotel on Google Maps |
-| Hosting | Vercel (frontend and backend) |
+| Extra | `WinFormsGoogleMap`: a small C# Windows Forms app that shows the hotel on Google Maps |
+| Deployment | Vercel configuration is included (`vercel.json`) |
 
 ## Project structure
-
 ```
 Frontend/            React app (guest website + admin panel)
   src/Components/    Shared and page components
@@ -52,8 +53,7 @@ backend/             Express API
 WinFormsGoogleMap/   C# desktop map app
 ```
 
-## Run it locally
-
+## Run locally
 You need Node.js 20+ and MongoDB (local or MongoDB Atlas).
 
 ```bash
@@ -67,15 +67,13 @@ cp backend/.env.example backend/.env
 # 3. Start frontend and backend together
 npm run dev
 ```
-
 - Website: http://localhost:5173
 - API: http://localhost:3000/api
 - Admin panel: http://localhost:5173/admin
 
 ### Settings (`backend/.env`)
-
 | Name | What it is |
-| --- | --- |
+|---|---|
 | `MONGO_URI` | MongoDB connection string |
 | `JWT_SECRET` | Long random string for login tokens (required) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin account, created on first start |
@@ -85,13 +83,9 @@ npm run dev
 To point the frontend at your own backend, set `VITE_API_URL` in `Frontend/.env`.
 
 ## Security notes
-
 - Passwords are hashed with bcrypt and admin routes need a signed JWT.
-- No secrets or customer data are stored in this repository. `.env` files, uploaded
-  profile photos and booking data files are ignored by git.
+- No secrets or customer data are stored in this repository. `.env` files, uploaded profile photos and booking data files are ignored by git.
 
 ## Known limitations
-
-- Guest accounts are identified by username on the profile and booking-history
-  endpoints. Adding token-based login for guests is the next planned improvement.
+- Guest accounts are identified by username on the profile and booking-history endpoints. Adding token-based login for guests is the next planned improvement.
 - There are no automated tests yet.
